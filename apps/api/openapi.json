@@ -1,6 +1,37 @@
 {
   "components": {
     "schemas": {
+      "BriefingResponse": {
+        "properties": {
+          "content": {
+            "additionalProperties": true,
+            "title": "Content",
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "title",
+          "content"
+        ],
+        "title": "BriefingResponse",
+        "type": "object"
+      },
       "DependencyStatus": {
         "properties": {
           "configured": {
@@ -64,6 +95,19 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "RunResponse": {
+        "properties": {
+          "execution_id": {
+            "title": "Execution Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "execution_id"
+        ],
+        "title": "RunResponse",
+        "type": "object"
       }
     }
   },
@@ -90,6 +134,46 @@
           }
         },
         "summary": "Report dependency status; always answers 200"
+      }
+    },
+    "/api/v1/briefings": {
+      "get": {
+        "operationId": "list_briefings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BriefingResponse"
+                  },
+                  "title": "Response List Briefings",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liste les briefings de veille"
+      }
+    },
+    "/api/v1/briefings/run": {
+      "post": {
+        "operationId": "run_briefing",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Lance une veille EM/SFC \u00e0 la demande"
       }
     }
   }

@@ -5,6 +5,8 @@ requires-python = ">=3.12,<3.15"
 dependencies = [
     "utils",
     "env",
+    "db",
+    "httpx>=0.28.1",
     "mistralai>=3.6.0",
     "mistralai-workflows[mistralai]>=4.0.2,<5.0.0",
     "pydantic>=2.14.1",
@@ -38,6 +40,7 @@ module-name = "worker"
 [tool.uv.sources]
 utils = { workspace = true }
 env = { workspace = true }
+db = { workspace = true }
 
 # Unlike `agent` and `mcp`, no `[tool.ty.src] exclude` for the workflows other capabilities vendor
 # into `src/worker/`: without `code-quality`, this is the only type check they get.
