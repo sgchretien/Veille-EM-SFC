@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+      - run: bun run install-all
+      - run: bun run check
+      - run: bunx nx run worker:semgrep
+      - name: API tests
+        run: bash tools/uv.sh run --no-sync pytest apps/api/tests -q --ignore=apps/api/tests/test_metrics.py
+        env:
+          RUN_PG_CONTRACT: ""
+          MISTRAL_SECRETS_ENABLED: "false"
+          MISTRAL_SDK_TELEMETRY: "false"
+          TEMPORAL_PAYLOAD_ENCRYPTION: "null"
