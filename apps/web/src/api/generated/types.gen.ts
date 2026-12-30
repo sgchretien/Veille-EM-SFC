@@ -5,6 +5,30 @@ export type ClientOptions = {
 };
 
 /**
+ * BriefingResponse
+ */
+export type BriefingResponse = {
+    /**
+     * Content
+     */
+    content: {
+        [key: string]: unknown;
+    };
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
  * DependencyStatus
  */
 export type DependencyStatus = {
@@ -38,6 +62,16 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * RunResponse
+ */
+export type RunResponse = {
+    /**
+     * Execution Id
+     */
+    execution_id: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +87,37 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ListBriefingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/briefings';
+};
+
+export type ListBriefingsResponses = {
+    /**
+     * Response List Briefings
+     *
+     * Successful Response
+     */
+    200: Array<BriefingResponse>;
+};
+
+export type ListBriefingsResponse = ListBriefingsResponses[keyof ListBriefingsResponses];
+
+export type RunBriefingData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/briefings/run';
+};
+
+export type RunBriefingResponses = {
+    /**
+     * Successful Response
+     */
+    202: RunResponse;
+};
+
+export type RunBriefingResponse = RunBriefingResponses[keyof RunBriefingResponses];

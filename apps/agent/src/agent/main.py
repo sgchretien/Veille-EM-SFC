@@ -26,6 +26,6 @@ import agent as package
 agent = agents.Agent(
     model=agent_env.agent_model,
     name=agent_env.agent_name,
-    description="Answers with the tools, connectors and skills of the app's installed capabilities.",
+    description="Synthesizes the EM/SFC medical, social and legal watch with cited sources.",
     **assemble(package),
 )

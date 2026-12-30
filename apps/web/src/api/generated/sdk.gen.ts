@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { HealthData, HealthResponses, ListBriefingsData, ListBriefingsResponses, RunBriefingData, RunBriefingResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,13 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Liste les briefings de veille
+ */
+export const listBriefings = <ThrowOnError extends boolean = false>(options?: Options<ListBriefingsData, ThrowOnError>): RequestResult<ListBriefingsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListBriefingsResponses, unknown, ThrowOnError>({ url: '/api/v1/briefings', ...options });
+
+/**
+ * Lance une veille EM/SFC à la demande
+ */
+export const runBriefing = <ThrowOnError extends boolean = false>(options?: Options<RunBriefingData, ThrowOnError>): RequestResult<RunBriefingResponses, unknown, ThrowOnError> => (options?.client ?? client).post<RunBriefingResponses, unknown, ThrowOnError>({ url: '/api/v1/briefings/run', ...options });
